@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Booking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2>🚂 Ticket Booking</h2>
+            <div class="nav-links">
+                <span id="userName">Welcome Guest</span>
+                <button id="loginBtn" class="btn">Login</button>
+                <button id="logoutBtn" class="btn hidden">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Login / Register</h3>
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button onclick="loginUser()" class="btn full-width">Login</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Search Section -->
+        <section class="search-section">
+            <h1>Find Your Journey</h1>
+            <div class="search-form">
+                <input type="text" id="fromCity" placeholder="From">
+                <input type="text" id="toCity" placeholder="To">
+                <input type="date" id="travelDate">
+                <button onclick="searchTrains()" class="btn search-btn">Search Trains</button>
+            </div>
+        </section>
+
+        <!-- Train Results -->
+        <section id="trainResults" class="train-results hidden">
+            <h2>Available Trains</h2>
+            <div id="trainList"></div>
+        </section>
+
+        <!-- Booking Form -->
+        <section id="bookingForm" class="booking-form hidden">
+            <h2>Book Your Ticket</h2>
+            <form id="bookForm">
+                <input type="hidden" id="selectedTrainId">
+                <div class="form-group">
+                    <label>Train Name:</label>
+                    <input type="text" id="trainName" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Departure:</label>
+                    <input type="text" id="departure" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Arrival:</label>
+                    <input type="text" id="arrival" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Seats:</label>
+                    <select id="seats">
+                        <option value="1">1 Seat - $50</option>
+                        <option value="2">2 Seats - $100</option>
+                        <option value="3">3 Seats - $150</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Passenger Name:</label>
+                    <input type="text" id="passengerName" required>
+                </div>
+                <button type="submit" class="btn full-width">Confirm Booking</button>
+            </form>
+        </section>
+
+        <!-- My Bookings -->
+        <section class="my-bookings">
+            <h2>My Bookings</h2>
+            <div id="bookingList"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
